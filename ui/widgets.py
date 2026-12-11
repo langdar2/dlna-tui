@@ -15,6 +15,13 @@ def _fmt(seconds: float) -> str:
     return f"{m}:{s:02d}"                 # darunter: m:ss
 
 
+def _fmt_long(seconds: float) -> str:
+    total = max(0, int(seconds))              # Kommazahl abschneiden, negatives klemmen auf 0
+    h, rem = divmod(total, 3600)
+    m, s = divmod(rem, 60)
+    return f"{h}:{m:02d}:{s:02d}"             # immer h:mm:ss
+
+
 class NowPlaying(Static):
     st: reactive[RendererState | None] = reactive(None)
 

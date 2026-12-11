@@ -6,9 +6,16 @@ from textual.widgets import Static
 from dlna.renderer import RendererState
 
 
-def _fmt(seconds: int) -> str:
-    m, s = divmod(int(seconds), 60)
-    return f"{m}:{s:02d}"
+def _fmt(seconds: float) -> str:
+    total = int(seconds)
+    sign = "-" if total < 0 else ""
+    total = abs(total)
+    if total >= 3600:
+        h, rem = divmod(total, 3600)
+        m, s = divmod(rem, 60)
+        return f"{sign}{h}:{m:02d}:{s:02d}"
+    m, s = divmod(total, 60)
+    return f"{sign}{m}:{s:02d}"
 
 
 class NowPlaying(Static):

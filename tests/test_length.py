@@ -23,6 +23,11 @@ def _flac_moov(rate: int, total: int, mvhd_duration: int = 0) -> bytes:
     return _box(b"moov", _mvhd(rate, mvhd_duration) + _box(b"trak", dfla))
 
 
+def test_a_buffer_shorter_than_a_box_header_yields_no_boxes():
+    """Fewer than 8 bytes cannot hold even size+type, so nothing is yielded."""
+    assert list(length._top_level(b"\x00" * 7)) == []
+
+
 def test_length_comes_from_the_container_when_it_has_one():
     moov = _box(b"moov", _mvhd(1000, 201_407))
     assert round(length.seconds_from_header(moov), 1) == 201.4

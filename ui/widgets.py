@@ -6,9 +6,13 @@ from textual.widgets import Static
 from dlna.renderer import RendererState
 
 
-def _fmt(seconds: int) -> str:
-    m, s = divmod(int(seconds), 60)
-    return f"{m}:{s:02d}"
+def _fmt(seconds: float) -> str:
+    total = max(0, int(seconds))          # Kommazahl abschneiden, negatives klemmen auf 0
+    h, rem = divmod(total, 3600)
+    m, s = divmod(rem, 60)
+    if h:
+        return f"{h}:{m:02d}:{s:02d}"     # ab 1 Stunde: h:mm:ss
+    return f"{m}:{s:02d}"                 # darunter: m:ss
 
 
 class NowPlaying(Static):

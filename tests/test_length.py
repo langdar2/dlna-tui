@@ -23,6 +23,10 @@ def _flac_moov(rate: int, total: int, mvhd_duration: int = 0) -> bytes:
     return _box(b"moov", _mvhd(rate, mvhd_duration) + _box(b"trak", dfla))
 
 
+def test_top_level_with_an_empty_buffer_gives_no_boxes():
+    assert list(length._top_level(b"")) == []
+
+
 def test_length_comes_from_the_container_when_it_has_one():
     moov = _box(b"moov", _mvhd(1000, 201_407))
     assert round(length.seconds_from_header(moov), 1) == 201.4

@@ -665,7 +665,15 @@ class DlnaApp(App):
 def _hms_seconds(text: str) -> int:
     """Seconds from DIDL's "H:MM:SS[.fff]"; 0 when missing or unreadable."""
     try:
-        h, m, sec = (text or "").split(":")
+        parts = (text or "").strip().split(":")
+    except (ValueError, AttributeError):
+        return 0
+    if len(parts) == 2:  # "M:SS" ohne Stundenfeld
+        parts.insert(0, "0")
+    if len(parts) != 3:
+        return 0
+    try:
+        h, m, sec = parts
         return int(h) * 3600 + int(m) * 60 + int(float(sec))
     except ValueError:
         return 0
